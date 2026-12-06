@@ -1,0 +1,11 @@
+# Add under subdirectories.arbora (connectors) and selectors in all three copies.
+repository:
+  url: https://github.com/Knuckles-Team/seismic-events-mcp.git
+  description: MCP connector for Seismic Events.
+selectors:
+  agent-connectors:
+    include:
+    - arbora/connectors/seismic-events-mcp
+  service-codebases:
+    include:
+    - services/seismic-events-mcp

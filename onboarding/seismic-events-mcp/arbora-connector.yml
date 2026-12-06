@@ -1,0 +1,9 @@
+# arbora fleet onboarding entry for one connector.
+{
+  "connector": "seismic-events-mcp",
+  "server": "seismic-events-mcp",
+  "transport": "streamable-http",
+  "url": "http://seismic-events-mcp.apps.svc/mcp",
+  "namespaces": "lazy",
+  "coverage_gate": "ARBORA-FLEET-R060"
+}

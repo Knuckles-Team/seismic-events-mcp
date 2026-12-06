@@ -2,7 +2,11 @@
 
 The seismic stream maps onto the medulla geospatial-v1 vocabulary: one feed
 feature becomes one :EarthquakeEvent (MEDULLA-GEOSPATIAL-R001) through the
-`ontology_class` hint, never by re-declaring the class here. Bounded sweeps
+`ontology_class` hint, never by re-declaring the class here. The declared
+fields carry the datatype properties (eventMagnitude from the feed's
+magnitude literal); the epicenter's :occurredAt :Place and the origin time
+materialize at certification time from the feature's geometry and time, per
+the mapping contract's rule 4 — an edge, never a field. Bounded sweeps
 and durable receipts are the SDK source lifecycle (SCION-SOURCE-INGEST-R001);
 the retention window for this high-cadence feed is a governed engine fact
 (MEDULLA-GEOSPATIAL-R005) — the connector holds no retention code of its own.
@@ -20,8 +24,10 @@ SOURCES = (
         tool="seismic_events_get_summary_feed",
         source_id="seismic_usgs_summary_feed",
         record_type="EarthquakeEvent",
+        records_path="features",
         id_field="id",
+        title_field="properties.place",
         ontology_class="EarthquakeEvent",
-        fields={"place": "place", "mag": "mag", "time": "time"},
+        fields={"eventMagnitude": "properties.mag"},
     ),
 )

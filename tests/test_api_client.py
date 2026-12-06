@@ -52,10 +52,12 @@ def test_the_declared_source_maps_onto_the_geospatial_event_class() -> None:
     (entry,) = _source_entries(SOURCES)
 
     assert entry["record_type"] == "EarthquakeEvent"
+    assert entry["records_path"] == "features"
     assert entry["id_field"] == "id"
+    assert entry["title_field"] == "properties.place"
     assert entry["tool"] == "seismic_events_get_summary_feed"
     assert entry["mapping"]["ontology_class"] == "EarthquakeEvent"
-    assert entry["mapping"]["fields"] == {"place": "place", "mag": "mag", "time": "time"}
+    assert entry["mapping"]["fields"] == {"eventMagnitude": "properties.mag"}
 
 
 # spec: CONN-SEISMIC-EVENTS-MCP-R003

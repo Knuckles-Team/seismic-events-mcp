@@ -26,7 +26,7 @@ connector holds no retention code of its own.
 
 - Binds the medulla contract `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md`
   (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the
-  stream maps onto `:EarthquakeEvent`; it never re-declares a domain class.
+  stream maps onto `:EarthquakeEvent`; it never redeclares a domain class.
 - Binds the scion-sdk contract `specs/scion-source-ingest/contracts/geospatial-live-feed.md`
   (SCION-SOURCE-INGEST-R018): the source declaration and the `ontology_class`
   hint follow the geospatial live-feed family convention.

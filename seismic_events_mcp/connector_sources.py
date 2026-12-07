@@ -2,7 +2,7 @@
 
 The seismic stream maps onto the medulla geospatial-v1 vocabulary: one feed
 feature becomes one :EarthquakeEvent (MEDULLA-GEOSPATIAL-R001) through the
-`ontology_class` hint, never by re-declaring the class here. The declared
+`ontology_class` hint, never by redeclaring the class here. The declared
 fields carry the datatype properties (eventMagnitude from the feed's
 magnitude literal); the epicenter's :occurredAt :Place and the origin time
 materialize at certification time from the feature's geometry and time, per

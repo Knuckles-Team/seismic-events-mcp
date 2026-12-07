@@ -7,7 +7,7 @@ The feed is a public document — read-only, no authentication, no write path.
 Each feed feature becomes one :EarthquakeEvent fact of the medulla
 geospatial-v1 vocabulary through the declared source mapping
 (:mod:`seismic_events_mcp.connector_sources`); the connector never
-re-declares a domain class (CONN-SEISMIC-EVENTS-MCP-R002/R003).
+redeclares a domain class (CONN-SEISMIC-EVENTS-MCP-R002/R003).
 """
 
 from __future__ import annotations

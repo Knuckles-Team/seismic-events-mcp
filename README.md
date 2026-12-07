@@ -13,6 +13,6 @@ token is required.
 
 Each feed feature becomes one `EarthquakeEvent` fact of the medulla
 geospatial-v1 vocabulary through the declared source mapping — the connector
-never re-declares a domain class, models events only (never people), and
+never redeclares a domain class, models events only (never people), and
 leaves bounded sweeps, durable receipts and the retention window to the SDK
 and the engine. See `specs/seismic-events-mcp/`.

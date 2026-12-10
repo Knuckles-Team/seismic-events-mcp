@@ -39,7 +39,16 @@ def test_summary_feed_reads_its_document() -> None:
 @pytest.mark.spec("CONN-SEISMIC-EVENTS-MCP-R001")
 @pytest.mark.parametrize(
     "feed",
-    ["../etc/passwd", "all day", "", "all/day", ".hidden", "feed?x=1", "feed#frag"],
+    [
+        "../etc/passwd",
+        "all day",
+        "",
+        "all/day",
+        ".hidden",
+        "feed?x=1",
+        "feed#frag",
+        "all_day\n",
+    ],
 )
 def test_a_feed_name_outside_the_usgs_character_set_refuses(feed: str) -> None:
     with pytest.raises(ValueError):

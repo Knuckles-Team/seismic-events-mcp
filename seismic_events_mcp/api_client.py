@@ -18,7 +18,7 @@ from typing import Any
 # A USGS summary feed name: alphanumerics with dots, plus, underscore and
 # hyphen (all_day, significant_month, 4.5_day). The character set is the
 # path-injection guard: nothing outside it reaches the URL.
-_FEED_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]*$")
+_FEED_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+_-]*")
 
 SUMMARY_FEED_PATH = "/earthquakes/feed/v1.0/summary/{feed}.geojson"
 
@@ -36,6 +36,6 @@ class Api:
         significant_month, 4.5_day). Read-only: the catalog is a public
         document; a name outside the USGS character set refuses.
         """
-        if not _FEED_NAME.match(feed):
+        if not _FEED_NAME.fullmatch(feed):
             raise ValueError(f"feed {feed!r} is not a USGS summary feed name")
         return self._http.get(SUMMARY_FEED_PATH.format(feed=feed)).json()

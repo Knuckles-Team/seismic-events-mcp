@@ -1,0 +1,34 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/seismic-events#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# seismic-events-mcp ontology — this connector's OWN admin/lifecycle record.
+# It does NOT redeclare the geospatial domain classes: the seismic stream maps
+# onto medulla's geospatial-v1 :EarthquakeEvent (crates/medulla-core/
+# ontology/geospatial-v1.ttl, MEDULLA-GEOSPATIAL-R001) through
+# `seismic_events_mcp.connector_sources`'s `ontology_class` hint — never by
+# duplicating the class here. See CONN-SEISMIC-EVENTS-MCP-R003 and the binding
+# contracts: medulla specs/geospatial-world-model/contracts/
+# connector-geospatial-mapping.md and scion-sdk specs/scion-source-ingest/
+# contracts/geospatial-live-feed.md.
+#
+# Ethics boundary (mirrors the source project's line): this connector models
+# EVENTS and INFRASTRUCTURE only — no stream maps onto a person class and no
+# record names a natural person as its subject (CONN-SEISMIC-EVENTS-MCP-R004).
+
+:SeismicSyncRun a owl:Class ;
+    rdfs:subClassOf core:Event ;
+    rdfs:label "Seismic Sync Run" ;
+    rdfs:comment "One bounded sweep of the USGS seismic feed: a durable record of the ask and its checkpoint, not the ingested data itself." .
+
+:syncsStream a owl:ObjectProperty ;
+    rdfs:label "syncs stream" ;
+    rdfs:comment "Links a SeismicSyncRun to the summary feed it swept (e.g. all_day, significant_month, 4.5_day)." ;
+    rdfs:domain :SeismicSyncRun ;
+    rdfs:range xsd:string .
+
+<https://knuckles-team.github.io/ontology/connector/seismic-events> a owl:Ontology ;
+    rdfs:label "Seismic Events Connector Ontology" ;
+    rdfs:comment "seismic-events-mcp's own sync-lifecycle bookkeeping. The geospatial domain classes each stream lands on are medulla-owned (geospatial-v1); this ontology models only this connector's own admin state, not a second copy of that domain." .

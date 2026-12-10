@@ -46,3 +46,42 @@ owns the USGS feed surface. The geospatial vocabulary this connector maps
 onto is owned by medulla (MEDULLA-GEOSPATIAL); the adapter family convention
 is owned by scion-sdk (SCION-SOURCE-INGEST-R018). This spec owns this
 connector's behavior against those contracts.
+
+## User Scenarios & Testing
+
+### User Story 1 - Read a feed (Priority: P1)
+
+An operator reads one USGS summary feed document through the served tool.
+
+**Acceptance Scenarios**:
+
+1. **Given** the feed name `all_day`, **When** the tool runs, **Then** the reply is that feed's GeoJSON document.
+2. **Given** a name outside the USGS character set, **When** the tool runs, **Then** it refuses before any request.
+
+### User Story 2 - Ingest earthquakes (Priority: P1)
+
+The SDK sweeps the declared source and lands each feature as an `EarthquakeEvent`.
+
+**Acceptance Scenarios**:
+
+1. **Given** the declared source, **When** the SDK loads it, **Then** each feature maps onto `EarthquakeEvent` with the magnitude field.
+
+### User Story 3 - Events, never people (Priority: P2)
+
+A reviewer checks that no declaration models a person.
+
+**Acceptance Scenarios**:
+
+1. **Given** the sources, locations and ontology, **When** the check runs, **Then** none names a person class.
+
+### Edge Cases
+
+- A feed name with a path separator, query or fragment refuses and sends no request.
+- An empty feed name refuses.
+- A feed name that starts with a dot refuses.
+
+## Assumptions
+
+- The feeds stay public documents that need no credential.
+- The geospatial vocabulary stays owned by medulla and the sweep lifecycle by the SDK.
+- The feed publishes the magnitude at `properties.mag`.

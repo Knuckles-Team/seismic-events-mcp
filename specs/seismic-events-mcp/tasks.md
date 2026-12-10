@@ -1,6 +1,10 @@
 # CONN-SEISMIC-EVENTS-MCP — Tasks
 
-- [x] **CONN-SEISMIC-EVENTS-MCP-R001:** One tool per feed operation, with the feed-name character-set guard.
-- [x] **CONN-SEISMIC-EVENTS-MCP-R002:** The declared source maps onto the geospatial `EarthquakeEvent` class.
-- [x] **CONN-SEISMIC-EVENTS-MCP-R003:** The ontology declares lifecycle bookkeeping only.
-- [x] **CONN-SEISMIC-EVENTS-MCP-R004:** The ethics boundary: events, never people.
+Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requirements.md](requirements.md).
+
+Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task per requirement row.
+
+- [x] T001 [US1] CONN-SEISMIC-EVENTS-MCP-R001 One tool per feed operation, with the feed-name character-set guard.
+- [x] T002 [US2] CONN-SEISMIC-EVENTS-MCP-R002 The declared source maps onto the geospatial EarthquakeEvent class.
+- [x] T003 [US2] CONN-SEISMIC-EVENTS-MCP-R003 The ontology declares lifecycle bookkeeping only.
+- [x] T004 [US3] CONN-SEISMIC-EVENTS-MCP-R004 The ethics boundary: events, never people.

@@ -11,3 +11,12 @@
 SDK-generated behavior tests (fleet name, content, ontology, source, startup,
 version) run from the SDK pytest plugin in any environment that installs it;
 this repository copies none of them.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-SEISMIC-EVENTS-MCP-R001` | `CONN-SEISMIC-EVENTS-MCP-R001` (a name outside the character set refuses) | n/a: the SDK client owns the HTTP dependency | n/a: the tool holds no state | n/a: one read returns one document | n/a: the read is idempotent | n/a: the SDK client owns the timeout | n/a: the feed is a public document read with no credential | n/a: the tool holds no stored data |
+| `CONN-SEISMIC-EVENTS-MCP-R002` | `CONN-SEISMIC-EVENTS-MCP-R001` (the source tool refuses a bad feed name) | `CONN-SEISMIC-EVENTS-MCP-R001` (the source reads through the feed tool) | n/a: the SDK source lifecycle owns sweeps | n/a: the SDK source lifecycle owns receipts and checkpoints | n/a: the SDK source lifecycle owns replay | n/a: the SDK source lifecycle bounds each sweep | n/a: the source reads a public feed | n/a: the declaration is static data and the engine owns retention |
+| `CONN-SEISMIC-EVENTS-MCP-R003` | n/a: the ontology file takes no input | `CONN-SEISMIC-EVENTS-MCP-R002` (the domain class comes from the source hint) | n/a: the ontology file is static | n/a: the ontology file loads whole | n/a: the ontology file is static | n/a: no I/O beyond a file read | n/a: the ontology holds no credential or data | `CONN-SEISMIC-EVENTS-MCP-R003` (a domain class in this file fails the test) |
+| `CONN-SEISMIC-EVENTS-MCP-R004` | `CONN-SEISMIC-EVENTS-MCP-R004` (a person class in a declaration fails the test) | n/a: the check reads local declarations | n/a: the check is static | n/a: the check reads local declarations | n/a: the check is a pure read | n/a: no I/O beyond file reads | `CONN-SEISMIC-EVENTS-MCP-R004` (no person subject exists to authorize) | `CONN-SEISMIC-EVENTS-MCP-R002` (a changed mapping reruns the same check) |

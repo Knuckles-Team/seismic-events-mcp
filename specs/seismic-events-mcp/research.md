@@ -49,7 +49,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Decisions
 
-- D-1: The contract code `UNKNOWN_FEED` documents the refusal; the wire carries -32602 `Invalid params` with the `ValueError` text. Mapping contract codes onto raised errors belongs to scion-sdk, so this spec adds no custom error type.
+- D-1: The contract code `UNKNOWN_FEED` documents the refusal; the wire carries -32602 `Invalid params` with the `ValueError` text. Mapping contract codes onto raised errors belongs to scion-sdk, so this spec adds no custom error type. (Superseded by CONN-SEISMIC-EVENTS-MCP-R005: SDK 0.16 ships `RefusalError`, so the declared refusal now rides the typed-refusal exception and carries its code.)
 - D-2: The cross-repo rows stay cited as written. The `contract-coverage` gate and the cross-repo index check them once the index is available.
 
 ## Alternatives

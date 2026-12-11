@@ -8,3 +8,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [x] T002 [US2] CONN-SEISMIC-EVENTS-MCP-R002 The declared source maps onto the geospatial EarthquakeEvent class.
 - [x] T003 [US2] CONN-SEISMIC-EVENTS-MCP-R003 The ontology declares lifecycle bookkeeping only.
 - [x] T004 [US3] CONN-SEISMIC-EVENTS-MCP-R004 The ethics boundary: events, never people.
+- [x] T005 [US1] CONN-SEISMIC-EVENTS-MCP-R005 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.

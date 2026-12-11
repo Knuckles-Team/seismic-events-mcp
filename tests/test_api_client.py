@@ -7,6 +7,7 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from scion_sdk.exceptions import RefusalError
 
 from seismic_events_mcp.api_client import Api
 from seismic_events_mcp.connector_contracts import LOCATIONS
@@ -51,8 +52,9 @@ def test_summary_feed_reads_its_document() -> None:
     ],
 )
 def test_a_feed_name_outside_the_usgs_character_set_refuses(feed: str) -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(RefusalError) as caught:
         Api(MagicMock()).get_summary_feed(feed)
+    assert caught.value.reason == "UNKNOWN_FEED"
 
 
 # spec: CONN-SEISMIC-EVENTS-MCP-R002
